@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-const CONTAINER_ID = "container-12cdf4ce15fbd319a5a65c7f165496a7-shaman";
+const CONTAINER_ID = "container-12cdf4ce15fbd319a5a65c7f165496a7";
 const SCRIPT_SRC =
-  "https://pl29040556.profitablecpmratenetwork.com/12cdf4ce15fbd319a5a65c7f165496a7/invoke.js";
+  "https://bicea.org/21/12cdf4ce15fbd319a5a65c7f165496a7";
 
 export function NativeBannerAd() {
   useEffect(() => {
