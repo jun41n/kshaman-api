@@ -297,6 +297,33 @@ for (const page of intentPages) {
   writeFileSync(join(dir, "index.html"), html, "utf-8");
 }
 
+/* ── international culture entry pages ───────────────── */
+const culturePages = [
+  { locale: "en", slug: "korean-past-life", title: "Korean Past Life Test | Which Joseon-Era Character Were You?", description: "Discover a playful Korean past-life character inspired by Joseon-era culture, traditional roles and your photo.", hook: "Were you a king, warrior, court cook or blacksmith in Joseon?", body: "Upload a clear face photo and explore a fictional Joseon-era role with a Korean hanji-inspired result card. Your face is used as a visual reference for a creative character image, not as proof of identity or destiny.", cta: "Try the Korean past-life test", culture: "Learn about Joseon roles, hanbok-inspired styling, palace life and traditional Korean visual motifs while comparing your result with friends." },
+  { locale: "ja", slug: "korean-past-life", title: "韓国前世テスト｜朝鮮時代ならどんな人物？", description: "韓国の朝鮮時代の文化や職業をもとに、写真から楽しく前世キャラクターを作るテストです。", hook: "王様、武士、宮廷料理人、それとも鍛冶職人？", body: "顔写真を参考に、韓紙を思わせる結果カードと朝鮮時代の創作キャラクターを作ります。実際の身分や運命を証明するものではなく、文化・エンタメ体験です。", cta: "韓国前世テストを試す", culture: "韓服風の衣装、宮殿、職人の仕事など、韓国の伝統的な雰囲気を友達と比べながら楽しめます。" },
+  { locale: "es", slug: "vida-pasada-coreana", title: "Test de vida pasada coreana | ¿Qué personaje de Joseon serías?", description: "Descubre un personaje ficticio inspirado en la cultura coreana y los oficios de la era Joseon a partir de tu foto.", hook: "¿Rey, guerrero, cocinero de palacio o herrero?", body: "Sube una foto clara y explora un personaje creativo de Joseon con una tarjeta inspirada en el hanji coreano. La foto es una referencia visual para una experiencia de entretenimiento, no una prueba de identidad o destino.", cta: "Probar el test de vida pasada coreana", culture: "Conoce de forma ligera los roles de Joseon, los palacios, la ropa inspirada en el hanbok y los motivos tradicionales coreanos." },
+  { locale: "pt-br", slug: "vida-passada-coreana", title: "Teste de vida passada coreana | Qual personagem de Joseon você seria?", description: "Descubra um personagem fictício inspirado na cultura coreana e nos ofícios da era Joseon a partir da sua foto.", hook: "Rei, guerreiro, cozinheiro do palácio ou ferreiro?", body: "Envie uma foto nítida e explore um personagem criativo de Joseon em um cartão inspirado no hanji coreano. A foto é apenas uma referência visual para entretenimento, não uma prova de identidade ou destino.", cta: "Experimentar o teste de vida passada coreana", culture: "Conheça de forma divertida os papéis de Joseon, palácios, roupas inspiradas no hanbok e símbolos visuais tradicionais da Coreia." },
+  { locale: "fr", slug: "vie-anterieure-coreenne", title: "Test de vie antérieure coréenne | Quel personnage de Joseon seriez-vous ?", description: "Découvrez un personnage fictif inspiré de la culture coréenne et des métiers de l'époque Joseon à partir de votre photo.", hook: "Roi, guerrier, cuisinier du palais ou forgeron ?", body: "Envoyez une photo nette et explorez un personnage créatif de Joseon dans une carte inspirée du hanji coréen. La photo sert uniquement de référence visuelle pour le divertissement, pas de preuve d'identité ou de destin.", cta: "Essayer le test de vie antérieure coréenne", culture: "Découvrez avec légèreté les rôles de Joseon, les palais, les vêtements inspirés du hanbok et les motifs traditionnels coréens." },
+];
+for (const page of culturePages) {
+  const canonical = `https://mytesttype.com/${page.locale}/${page.slug}/`;
+  const localizedHome = page.locale === "en" ? "/en/guide/past-life/" : `/${page.locale}/guide/past-life/`;
+  const html = buildPage({
+    title: page.title,
+    description: page.description,
+    canonical,
+    htmlLang: page.locale === "pt-br" ? "pt-BR" : page.locale,
+    staticOnly: true,
+    ogImage: "https://mytesttype.com/past-life.png",
+    hreflangs: [{ lang: "x-default", href: "https://mytesttype.com/guide/past-life/" }, { lang: "ko", href: "https://mytesttype.com/guide/past-life/" }, { lang: "en", href: "https://mytesttype.com/en/korean-past-life/" }, { lang: "ja", href: "https://mytesttype.com/ja/korean-past-life/" }, { lang: "es", href: "https://mytesttype.com/es/vida-pasada-coreana/" }, { lang: "pt-BR", href: "https://mytesttype.com/pt-br/vida-passada-coreana/" }, { lang: "fr", href: "https://mytesttype.com/fr/vie-anterieure-coreenne/" }],
+    jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: page.title, description: page.description, url: canonical, inLanguage: page.locale, author: { "@type": "Organization", name: "MyTestType" } }],
+    bodyHtml: `<img src="/past-life.png" alt="${page.title}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:20px"><h1>${page.title}</h1><p style="font-size:1.15em;font-weight:700;color:#6b2d1a">${page.hook}</p><p>${page.body}</p><h2>Discover the Korean culture behind the result</h2><p>${page.culture}</p><p style="margin-top:1.5em"><a href="/">${page.cta}</a></p><p><a href="${localizedHome}">Read the ${page.locale === "ja" ? "Korean culture guide" : "past-life guide"}</a></p>`,
+  });
+  const dir = join(distDir, page.locale, page.slug);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html, "utf-8");
+}
+
 /* ── /palm-reading ──────────────────────────── */
 {
   const dir = join(distDir, "palm-reading");
