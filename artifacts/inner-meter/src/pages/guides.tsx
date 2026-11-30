@@ -61,6 +61,23 @@ const GUIDES: Record<string, Guide> = {
   },
 };
 
+const INTENT_LINKS: Record<string, Array<{ label: string; path: string }>> = {
+  "past-life": [
+    { label: "무료 전생 테스트", path: "/guide/past-life/free-test/" },
+    { label: "왕이었을까 무사였을까?", path: "/guide/past-life/king-or-warrior/" },
+    { label: "조선시대 전생 직업", path: "/guide/past-life/joseon-careers/" },
+    { label: "전생 캐릭터 이미지", path: "/guide/past-life/face-character/" },
+    { label: "전생 결과 미리보기", path: "/guide/past-life/result-guide/" },
+  ],
+  face: [
+    { label: "무료 관상 테스트", path: "/guide/face/free-test/" },
+    { label: "얼굴 첫인상 테스트", path: "/guide/face/first-impression/" },
+    { label: "눈 관상 테스트", path: "/guide/face/eyes/" },
+    { label: "코 관상 테스트", path: "/guide/face/nose/" },
+    { label: "관상 결과 미리보기", path: "/guide/face/result-guide/" },
+  ],
+};
+
 export default function Guides() {
   const [, params] = useRoute("/guide/:topic");
   const guide = params?.topic ? GUIDES[params.topic] : undefined;
@@ -93,6 +110,7 @@ export default function Guides() {
           {guide.sections.map((section) => <section key={section.heading}><h2 className="text-xl font-bold md:text-2xl">{section.heading}</h2><p className="mt-3 leading-8 text-muted-foreground">{section.body}</p></section>)}
         </div>
         <section className="mt-10 border-t border-border pt-8"><h2 className="text-xl font-bold">자주 묻는 질문</h2><div className="mt-5 space-y-5">{guide.faqs.map((faq) => <div key={faq.question}><h3 className="font-bold">{faq.question}</h3><p className="mt-2 leading-7 text-muted-foreground">{faq.answer}</p></div>)}</div></section>
+        {INTENT_LINKS[guide.slug] && <section className="mt-10 border-t border-border pt-8"><h2 className="text-xl font-bold">더 알아보기</h2><div className="mt-4 flex flex-wrap gap-3">{INTENT_LINKS[guide.slug].map((item) => <Link key={item.path} href={item.path} className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-2 text-sm font-semibold hover:border-primary hover:text-primary">{item.label}<ArrowRight className="h-3.5 w-3.5" /></Link>)}</div></section>}
         <nav aria-label="관련 서비스" className="mt-10 border-t border-border pt-8"><div className="flex items-center gap-2 text-sm font-bold"><BookOpen className="h-4 w-4" /> 관련 서비스</div><div className="mt-4 flex flex-wrap gap-3">{guide.related.map((item) => <Link key={item.path} href={item.path} className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-2 text-sm font-semibold hover:border-primary hover:text-primary">{item.label}<ArrowRight className="h-3.5 w-3.5" /></Link>)}</div></nav>
       </article>
     </Layout>

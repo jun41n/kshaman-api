@@ -256,6 +256,27 @@ for (const [locale, copy] of Object.entries(localizedGuides)) {
   }
 }
 
+/* ── search-intent entry pages ───────────────── */
+const intentPages = [
+  { slug: "past-life/free-test", title: "무료 AI 전생 테스트 | 내 얼굴은 조선시대 어떤 사람이었을까?", description: "얼굴 사진으로 조선시대 전생 직업을 재미있게 확인하는 무료 AI 전생 테스트 안내입니다.", hook: "왕이었을까, 무사였을까? 아니면 궁궐에서 제일 바쁜 사람이었을까?", body: "사진 한 장을 올리면 얼굴 인상을 바탕으로 임금, 무사, 선비, 농사꾼, 대장장이 등 다양한 전생 캐릭터를 만들어 봅니다.", cta: "내 전생 확인하기", image: "/past-life.png", path: "/" },
+  { slug: "past-life/king-or-warrior", title: "나는 왕이었을까 무사였을까? | 전생 테스트", description: "왕, 무사, 책사 중 나에게 어울리는 조선시대 전생 역할을 알아보는 테스트 안내입니다.", hook: "카리스마가 왕의 것인지, 칼을 잡은 무사의 것인지 확인해 보세요.", body: "결과에는 직업뿐 아니라 당시의 역할, 생활 방식, 보상과 현재 가치에 대한 재미있는 비교가 함께 나옵니다.", cta: "왕과 무사 중 확인하기", image: "/past-life.png", path: "/" },
+  { slug: "past-life/joseon-careers", title: "조선시대 직업 테스트 | 내 전생 직업은 무엇이었을까?", description: "조선시대에 실제로 존재했던 다양한 직업을 바탕으로 전생 직업을 알아보는 콘텐츠입니다.", hook: "양반만 있는 전생은 재미없죠. 대장장이, 농사꾼, 무수리도 결과가 됩니다.", body: "임금과 무사부터 대장장이, 목수, 어부, 광대, 농사꾼까지 폭넓은 직업군에서 나와 어울리는 역할을 찾아봅니다.", cta: "내 전생 직업 찾기", image: "/past-life.png", path: "/" },
+  { slug: "past-life/face-character", title: "얼굴로 보는 전생 캐릭터 | AI 전생 이미지 만들기", description: "내 얼굴을 바탕으로 조선시대 전생 캐릭터 이미지를 만들어 보는 방법을 소개합니다.", hook: "내 얼굴에 임금 옷을 입히면 어울릴까, 대장장이 복장이 더 자연스러울까?", body: "사진을 시각적 참고로 사용해 선택된 전생 직업과 시대 분위기를 표현한 창작 이미지를 확인할 수 있습니다.", cta: "내 얼굴로 전생 만들기", image: "/past-life.png", path: "/" },
+  { slug: "past-life/result-guide", title: "전생 테스트 결과는 어떻게 나오나요?", description: "AI 전생 테스트에서 직업, 보상, 생활 방식과 얼굴 기반 이미지를 어떻게 확인하는지 안내합니다.", hook: "직업 이름 하나로 끝나지 않습니다. 당시 보상과 생활 방식까지 펼쳐집니다.", body: "결과 카드에는 전생 직업, 한 줄 캐릭터 설명, 당시 보상, 재미를 위한 현대 가치 환산과 얼굴 기반 창작 이미지가 표시됩니다.", cta: "전생 결과 직접 확인하기", image: "/past-life.png", path: "/" },
+  { slug: "face/free-test", title: "무료 AI 관상 테스트 | 사진으로 보는 첫인상", description: "얼굴 사진으로 표정과 인상을 살펴보는 무료 AI 관상 테스트 안내입니다.", hook: "차가워 보인다는 말을 들었나요? 아니면 처음부터 편하다는 말을 듣나요?", body: "사진 속 이마, 눈, 코, 입과 전체적인 균형을 관찰하고 전통 관상 문화의 언어로 재미있게 풀어봅니다.", cta: "내 관상 확인하기", image: "/gwansang.png", path: "/gwansang/" },
+  { slug: "face/first-impression", title: "얼굴 첫인상 테스트 | AI 관상으로 알아보기", description: "사진 속 얼굴에서 느껴지는 첫인상과 분위기를 AI 관상 방식으로 살펴보는 콘텐츠입니다.", hook: "처음 만난 사람은 내 얼굴에서 무엇을 먼저 느낄까요?", body: "편안함, 신뢰감, 카리스마처럼 사진에서 느껴지는 인상 키워드를 문화·오락 관점에서 확인합니다.", cta: "내 첫인상 읽어보기", image: "/gwansang.png", path: "/gwansang/" },
+  { slug: "face/eyes", title: "눈 관상 테스트 | 눈매로 보는 인상과 분위기", description: "눈매와 표정에서 느껴지는 인상을 전통 관상 문화의 상징으로 살펴봅니다.", hook: "눈빛 하나로 분위기가 달라 보이는 이유가 궁금하다면?", body: "눈매의 인상과 표정에서 느껴지는 분위기를 관찰하되, 실제 성격이나 운명을 확정하지 않는 오락용 해설로 제공합니다.", cta: "내 얼굴 전체 분석하기", image: "/gwansang.png", path: "/gwansang/" },
+  { slug: "face/nose", title: "코 관상 테스트 | 얼굴 중심에서 보는 인상", description: "코의 형태와 얼굴 균형을 전통 관상 문화의 언어로 살펴보는 안내입니다.", hook: "얼굴의 중심이 주는 인상은 생각보다 강할 수 있습니다.", body: "코의 모양만 단정적으로 판단하지 않고 눈·입·얼굴 전체의 조화와 함께 가볍게 해석합니다.", cta: "내 관상 전체 확인하기", image: "/gwansang.png", path: "/gwansang/" },
+  { slug: "face/result-guide", title: "관상 테스트 결과는 어떻게 나오나요?", description: "AI 관상 테스트의 인상 유형과 상세 결과 항목을 미리 알아보는 안내입니다.", hook: "내 얼굴을 한 문장으로 표현하면 어떤 말이 나올까요?", body: "인상 유형, 종합 총평, 재물 습관, 관계 인상과 얼굴 요소별 해설을 결과 카드에서 확인할 수 있습니다.", cta: "내 관상 결과 보기", image: "/gwansang.png", path: "/gwansang/" },
+];
+for (const page of intentPages) {
+  const canonical = `https://mytesttype.com/guide/${page.slug}/`;
+  const html = buildPage({ title: page.title, description: page.description, canonical, htmlLang: "ko", staticOnly: true, ogImage: `https://mytesttype.com${page.image}`, hreflangs: [{ lang: "x-default", href: canonical }, { lang: "ko", href: canonical }], jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: page.title, description: page.description, url: canonical, inLanguage: "ko", author: { "@type": "Organization", name: "MyTestType" } }], bodyHtml: `<img src="${page.image}" alt="${page.title}" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:20px"><h1>${page.title}</h1><p style="font-size:1.15em;font-weight:700;color:#6b2d1a">${page.hook}</p><p>${page.body}</p><p style="margin-top:1.5em"><a href="${page.path}">${page.cta}</a></p>` });
+  const dir = join(distDir, "guide", page.slug);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html, "utf-8");
+}
+
 /* ── /palm-reading ──────────────────────────── */
 {
   const dir = join(distDir, "palm-reading");
