@@ -76,6 +76,20 @@ const INTENT_LINKS: Record<string, Array<{ label: string; path: string }>> = {
     { label: "코 관상 테스트", path: "/guide/face/nose/" },
     { label: "관상 결과 미리보기", path: "/guide/face/result-guide/" },
   ],
+  palm: [
+    { label: "손금 사진 찍는 법", path: "/guide/palm/photo-guide/" },
+    { label: "생명선 손금", path: "/guide/palm/life-line/" },
+    { label: "두뇌선 손금", path: "/guide/palm/head-line/" },
+    { label: "감정선 손금", path: "/guide/palm/heart-line/" },
+    { label: "재물선 손금", path: "/guide/palm/wealth-line/" },
+  ],
+  saju: [
+    { label: "무료 사주팔자 테스트", path: "/guide/saju/free-test/" },
+    { label: "사주 연애운", path: "/guide/saju/love/" },
+    { label: "사주 직업운", path: "/guide/saju/career/" },
+    { label: "사주 재물운", path: "/guide/saju/wealth/" },
+    { label: "사주 보는 법", path: "/guide/saju/how-to/" },
+  ],
 };
 
 export default function Guides() {
